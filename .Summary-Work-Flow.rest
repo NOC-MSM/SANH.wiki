@@ -1,0 +1,385 @@
+Welcome to the SANH wiki!
+==============================================================================
+Setting up a Bay of Bengal and East Arabian Sea (BoBEAS) NEMO (pre)v4 configuration
+==============================================================================
+
+This page contains the original notes that Ash wrote to replicate his work. Some elements of this work have moved to their own pages in order to support python tooling:
+
+* Recipe to build a initial condition from CMEMS data `<generate_CMEMS_initial_conditions>`_
+* Recipe to build a open boundaries (T,S,u,v) from CMEMS data `<generate_CMEMS_obc>`_
+* Recipe to build PyNEMO tool for the open boundaries `<install_pynemo>`_
+* Description of the netcdf files stored on JASMIN (boundary files, inital conditions, etc) `<JASMIN_data_storage>`_
+
+---
+
+
+Machines: ARCHER
+
+archer$
+
+Set up and move into new config space::
+
+  cd /work/n01/n01/$USER
+  mkdir BoBEAS
+  cd BoBEAS
+
+Get Git Repo::
+
+  git clone https://github.com/NOC-MSM/BoBEAS.git
+
+Generate domain_cdf.nc file
+===========================
+
+Run master script::
+
+  cd BoBEAS/SCRIPTS
+  . main1.sh
+
+::
+
+ less main1.sh
+
+ echo "Making Paths"
+ . ./make_paths.sh                                 > main_output.txt 2>&1
+ echo "Making Directories"
+ . ./make_directories.sh                          >> main_output.txt 2>&1
+ echo "Loading modules (Intel)"
+ . ./load_modules_1.sh                            >> main_output.txt 2>&1
+ echo "Installing XIOS_2.0 - this will take 5-10 mins"
+ . ./make_xios.sh                                 >> main_output.txt 2>&1
+ echo "Installing NEMO - this will take a good 10/15 mins - make sure you have an NEMO account!"
+ echo "WARNING - this automatically chooses OPA_SRC only"
+ echo "If you want to choose anything else e.g. LIM_SRC, remove the echo in make_nemo.sh"
+ . ./make_nemo.sh                                 >> main_output.txt 2>&1
+ echo "Compiling various grid tools"
+ . ./make_tools.sh                                >> main_output.txt 2>&1
+ echo "Creating coordinate file"
+ . ./create_coordinates.sh                        >> main_output.txt 2>&1
+ echo "Loading other netcdf modules"
+ . ./load_modules_2.sh                            >> main_output.txt 2>&1
+ echo "Removing land"
+ . ./fix_elevation.sh                             >> main_output.txt 2>&1
+ echo "Interpolating GEBCO on to our domain"
+ . ./interpolate_gebco.sh                         >> main_output.txt 2>&1
+ echo "We stop here. Inspect bathy_meter.nc in "
+ $DOMAIN
+ echo "Before continuing to make domain_cfg.nc in the next step."
+
+IMPORTANT
+=========
+
+Note for BoBEAS we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in `BoBEAS/SCRIPTS/bathymetry_fill.m` - place your bathymetry and this function in the same directory and execute twice. Hopefully someone clever can make it a python script. Put the updated bathy_meter.nc back into the ./DOMAIN/ directory on archer.
+
+Next build the ``domain_cfg.nc`` file::
+
+  cd BoBEAS/SCRIPTS
+  . ./make_domain_cfg.sh
+
+Gets built in::
+
+  /work/n01/n01/$USER/NEMO/trunk_NEMOGCM_r8395/TOOLS/DOMAINcfg
+
+and stores files in `/work/n01/n01/$USER/$CONFIG/DOMAIN`
+
+Generate tidal boundary forcing
+===============================
+
+PyNEMO tidal forcing. First build pynemo for tides::
+
+  /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh
+
+Make a couple of edits to make it use the FES dataset::
+
+  tide_src = 'FES' # Implemented alternative tidal source dataset.
+  #tide_src = 'TPXO' # Implemented alternative tidal source dataset.
+
+in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tide/nemo_bdy_tide3.py` ::
+
+             print '/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/ocean_tide_extrapolated//' +con.lower()+ '.nc'
+             ## load in the data
+
+             #self.Z_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_Z.nc')
+
+             #self.U_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_U.nc')
+
+             #self.V_dataset = Dataset('/work/thopri/Global_Tide_Model/FES_NetCDFs/' +con.lower()+ '_V.nc')
+
+             self.Z_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/ocean_tide_extrapolated/' +con.lower()+ '.nc')
+
+             self.U_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/eastward_velocity/' +con.lower()+ '.nc')
+
+             self.V_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/northward_velocity/' +con.lower()+ '.nc')
+
+in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tidefes_extract_HC.py`
+
+Copy in relevant data and namelist files and execute pynemo to build tides::
+
+  /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh
+
+This generates files::
+
+  INDIAN_bdytide_rotT*
+  coordinates.bdy.nc
+
+*NB Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*
+
+
+
+Generate Surface forcing
+========================
+
+Go to livljobs6 :(
+
+Copy the appropriate .py and .sh files from `BoBEAS/SCRIPTS/` to somewhere with space::
+
+ cp BoBEAS/SCRIPTS/Generate_NEMO_Forcing.py /scratch/jelt/BoBEAS/.
+ cp BoBEAS/SCRIPTS/python_mask.py /scratch/jelt/BoBEAS/.
+ cp BoBEAS/SCRIPTS/make_SBC_weights.sh /scratch/jelt/BoBEAS/.
+ cp BoBEAS/SCRIPTS/make_SBC.sh /scratch/jelt/BoBEAS/.
+
+Run::
+
+ cd /scratch/jelt/BoBEAS/
+ . ./make_SBC.sh
+
+This pops out files::
+
+  ERA5*
+
+
+This will create a "FORCING" directory which you must copy into your CONFIG directory. e.g.::
+
+  scp -r FORCING jelt@login.archer.ac.uk:/work/n01/n01/jelt/INDIAN_OCEAN_AUTO/SURFACE_FORCING/
+
+Go back to archer :)
+
+Run (e.g.)::
+
+  cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/
+  . /scratch/jelt/BoBEAS/make_SBC_weights.sh
+
+This will generate bilin and bicubic weights
+
+This pops out files::
+
+  weights*
+
+
+
+Generate Initial Conditions and Open Boundary Conditions
+========================================================
+
+I couldn't get a stable initial condition or open boundary conditions using python tools on archer. I resorted to Matlab scripts to generate these files. However, ICs and OBCs should be consistent with each other, so it was worth rewriting generating scripts.
+
+The parent data (Met Office 1/12 degree global ocean) can be found in::
+
+  /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/*_dir
+
+And was downloaded from the COPERNICUS service.
+
+Initial Conditions
+==================
+
+The ingredients needed for this are::
+
+  domain_cfg.nc     % From your NEMO grid
+
+  Temp_16_0000.nc   % Temperature from parent data - e.g. /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/TEMP16_dir/JAN/Temp_16_0000.nc
+  Sal_16_0000.nc    % Salinity from parent data - e.g. /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/SAL16_dir/JAN/Sal_16_0000.nc
+
+The programmes to run are: % see BoBEAS/SCRIPTS ::
+
+  nemo_IC_temperature.m
+
+  nemo_IC_salinity.m
+
+This will generate initial condition files::
+
+  initcd_votemper.nc
+
+  initcd_vosaline.nc
+
+Open Boundary Conditions
+========================
+
+Parallel notes in development :https://github.com/NOC-MSM/BoBEAS/wiki/Open-boundary-conditions#open-boundary-conditions
+
+The required inputs for this are::
+
+  coordinates.bdy.nc % Which is produced when you make generate tidal forcing
+
+  domain_cfg.nc
+
+  bathy_meter.nc
+
+
+Along with the Parent data and matlab execution scripts which must all be copied into a common directory::
+
+  cd /work/n01/n01/$USER/INDIAN_OCEAN_AUTO/BOUNDARY_FORCING
+
+The parent data used are 2 years of daily fields from the COPERNICUS service structured into yearly directories, by variable, as follows::
+
+  SAL16_dir
+  SAL17_dir
+  SAL18_dir
+  SAL19_dir
+  SSH16_dir
+  SSH17_dir
+  SSH18_dir
+  SSH19_dir
+  TEMP16_dir
+  TEMP17_dir
+  TEMP18_dir
+  TEMP19_dir
+  U016_dir
+  U017_dir
+  U018_dir
+  U019_dir
+  V016_dir
+  V017_dir
+  V018_dir
+  V019_dir
+
+In each directory exists monthly subdirectories::
+
+  JAN
+  FEB
+  ...
+  DEC
+
+Then inside each of these is a separate file for each day. e.g.::
+
+  Sal_16_0000.nc
+  Sal_16_0001.nc
+  ...
+  Sal_16_0031.nc
+
+*(The creation of monthly subdirectories and mv of files into these was done
+with ``BoBEAS/SCRIPTS/data_organiser16.sh``, and for years 2017, 2018, 2019. The
+variable name has to be updated for each field)*
+
+This format makes it somewhat easier to process with the Matlab parallel toolbox.
+
+In addition to the parent data and inputs files a number of matlab scripts are
+ used (in sequence), being executed from within the appropriate parent data
+  directory % see `BoBEAS/SCRIPTS` ::
+
+  obc_Sal.m
+  obc_U.m
+  obc_V.m
+  obc_Temp.m
+  obc_SSH.m
+  COPERNICUS_INTERP.sh
+  COPERNICUS_INTERP_SSH.sh
+
+For each programme except the COPERNICUS* ones, change the following two lines for which year you want to process, e.g.::
+
+  Input_directory='SAL17_dir';    % Input file directory
+  year = '2017';                  % e.g. 'INDIAN_bdy_SAL_y2017...'
+
+This takes a loooong time as the interpolation is expensive.
+
+This generates (12 x 5) files per year of the form::
+
+  INDIAN_bdy_*
+
+
+
+Rivers
+======
+
+The ingredients for this are::
+
+  coordinates.nc
+  bathy_meter.nc
+  BoBEAS/SCRIPTS/river_maker.m
+  BoBEAS/SCRIPTS/Coast_finder.m
+  coastal-stns-Vol-monthly.updated-oct2007.nc
+
+The last file is in `/projectsa/NEMO/ash/NEMO_INDIA/RIVERS/ash_nrct/rivers/DATA/`
+
+Run `river_maker.m` making sure it can see your `coordinates.nc bathy_meter.nc coastal-stns-Vol-monthly.updated-oct2007.nc` and that `Coast_finder.m` is in the same directory.
+
+this generates::
+
+  river_test.nc
+
+
+Running NEMO
+============
+
+To run NEMO, I have the following files in my run directory, which you can find in e.g.
+`/work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/RUN_DIRECTORY/INDIAN_OCEAN_AUTO`::
+
+  file_def_nemo.xml
+
+  file_def_nemo-opa.xml
+
+  field_def_nemo-pisces.xml
+
+  field_def_nemo-opa.xml
+
+  field_def_nemo-lim.xml
+
+  domain_def_nemo.xml
+
+  context_nemo.xml
+
+  opa
+
+  xios_server.exe
+
+  coordinates.nc
+
+  bathy_meter.nc
+
+  domain_cfg.nc
+
+  coordinates.bdy.nc
+
+  river_test.nc
+
+  namelist_ref % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/`
+
+  namelist_cfg % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/`
+
+  run_script.pbs % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/TIDES/`
+
+  fluxes/
+
+  ICS/
+
+  TIDES/
+
+  OBC/
+
+  restarts/
+
+Inside fluxes::
+
+  ERA5*
+
+  weights*
+
+Inside ICS::
+
+  initcd_votemper.nc
+
+  initcd_vosaline.nc
+
+Inside TIDES::
+
+  INDIAN_bdytide_rotT*
+
+Inside OBC::
+
+  INDIAN_bdy_*
+
+Inside restarts: Empty, but it will crash if you don't have this directory!
+
+
+Once you have your ingredients in this directory::
+
+  qsub run_script.pbs
+
+and cross your fingers!

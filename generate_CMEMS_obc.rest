@@ -359,24 +359,24 @@ This should produce a year of monthly files like (here for Jan 2018)::
 Clip velocity fields
 --------------------
 
-Finally `clip the VELOCITY <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/clip_bdy_vel.py>`_ boundaries
+Finally `clip the VELOCITY <https://github.com/NOC-MSM/SANH/blob/master/STARTFILES/OPEN_BOUNDARIES/clip_bdy_vel.py>`_ boundaries
 (because I am being super conservative about keeping this stable - and I have a
 suspicion I wasn't careful with the masking), and copy to ARCHER::
 
    python clip_bdy_vel.py
 
-This automates (across a year of files)::
+This automates (across a year of files). e.g.::
 
-  ncap2 -O -s 'where(vomecrty<-0.5) vomecrty=-0.5' BoBEAS_bdyV_y2018m01.nc BoBEAS_bdyV_y2018m12.nc
-  ncap2 -O -s 'where(vomecrty>0.5)  vomecrty=0.5'  BoBEAS_bdyV_y2018m01.nc BoBEAS_bdyV_y2018m12.nc
-  ncap2 -O -s 'where(vozocrtx<-0.5) vozocrtx=-0.5' BoBEAS_bdyU_y2018m01.nc BoBEAS_bdyU_y2018m12.nc
-  ncap2 -O -s 'where(vozocrtx>0.5)  vozocrtx=0.5'  BoBEAS_bdyU_y2018m01.nc BoBEAS_bdyU_y2018m12.nc
+  ncap2 -O -s 'where(vomecrty<-0.5) vomecrty=-0.5' SANH_bdyV_y2016m01.nc BoBEAS_bdyV_y2016m01.nc
+  ncap2 -O -s 'where(vomecrty>0.5)  vomecrty=0.5'  SANH_bdyV_y2016m01.nc BoBEAS_bdyV_y2016m01.nc
+  ncap2 -O -s 'where(vozocrtx<-0.5) vozocrtx=-0.5' SANH_bdyU_y2016m01.nc BoBEAS_bdyU_y2016m01.nc
+  ncap2 -O -s 'where(vozocrtx>0.5)  vozocrtx=0.5'  SANH_bdyU_y2016m01.nc BoBEAS_bdyU_y2016m01.nc
   rsync ... to_ARCHER ...
 
 Copy the T files too (because the script didn't do that!)::
 
-  for file in BoBEAS_bt_bdyT_y2018*nc; do rsync -uvt $file jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/EXP_2016/OBC/.; done
-  for file in BoBEAS_bdyT_y2018*nc; do rsync -uvt $file jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/EXP_2016/OBC/.; done
+  for file in SANH_bt_bdyT_y2016*nc; do rsync -uvt $file jenjar@login.archer.ac.uk:/work/n01/n01/jenjar/SANH/EXP_2016/OBC/.; done
+  for file in SANH_bdyT_y2018*nc; do rsync -uvt $file jenjar@login.archer.ac.uk:/work/n01/n01/jenjar/SANH/EXP_2016/OBC/.; done
 
 
 

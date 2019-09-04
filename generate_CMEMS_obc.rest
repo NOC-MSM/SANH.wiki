@@ -16,7 +16,7 @@ CMEMS Copernicus data (and, optionally, FES2014 tidal data).
 
 
 For the purposes of progress I am going to do the open bcs extraction using
-`pynemo install on JASMIN or livljobs <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_.
+`pynemo install on JASMIN or livljobs <https://github.com/NOC-MSM/SANH/wiki/install_pynemo>`_.
 
 Workflow:
 =========
@@ -28,7 +28,7 @@ Workflow:
 * Generating harmonic tidal boundary conditions
 
 
-Alternatively the files generated here can be downloaded from `JASMIN data storage <https://github.com/NOC-MSM/BoBEAS/wiki/JASMIN_data_storage>`_.
+Alternatively the files generated here can be downloaded from `JASMIN data storage <https://github.com/NOC-MSM/SANH/wiki/JASMIN_data_storage>`_.
 
 
 
@@ -210,7 +210,7 @@ at least a month long in order to create monthly files).
 Concatenating daily files into monthly files on parent grid
 -----------------------------------------------------------
 
-Either `download 2018 data and save as One-File-per-Variable-per-Month <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/get_CMEMS_2018.py>`_
+Either `download 2018 data and save as One-File-per-Variable-per-Month <https://github.com/NOC-MSM/SANH/blob/master/STARTFILES/OPEN_BOUNDARIES/get_CMEMS_2018.py>`_
 
 livljobs4 $
 
@@ -229,10 +229,10 @@ The script looks something like::
     var_lst = ['so', 'thetao', 'zos', 'uo', 'vo']
     mon_lst = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
     ndays_lst = ['31', '28', '31',  '30',  '31',  '30',  '31',   '31',  '30',  '31' , '30', '31']
-    # Component of the get command that are fixed for BoBEAS
+    # Component of the get command that are fixed for SANH
     basic_cmd = 'python -m motuclient --motu http://nrt.cmems-du.eu/motu-web/Motu --service-id GLOBAL_ANALYSIS_FORECAST_PHY_001_024-TDS --product-id global-analysis-forecast-phy-001-024 '
     latlon_rng = ' --longitude-min 60 --longitude-max 110 --latitude-min 0 --latitude-max 30'
-    # Component of the get command that are NOT fixed for BoBEAS
+    # Component of the get command that are NOT fixed for SANH
     user_cred = ' --user jpolton --pwd JeffPCMEMS2018'
     date_rng = ' --date-min "2018-01-01 12:00:00" --date-max "2019-05-10 12:00:00" '
     depth_rng = ' --depth-min 0.493 --depth-max 5727.918000000001 '
@@ -261,7 +261,7 @@ Execute script::
   python get_CMEMS_2018.py
 
 
-Or `concat existing daily files into monthly files <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/concat_daily_files.py>`_::
+Or `concat existing daily files into monthly files <https://github.com/NOC-MSM/SANH/blob/master/STARTFILES/OPEN_BOUNDARIES/concat_daily_files.py>`_::
 
   python concat_daily_files.py
 
@@ -278,10 +278,10 @@ the interpolation to work over multiples of single months. This might mean spoof
 the dates for Jan 1st and Dec 31st fields, from
 the neighbouring years, if the fields do not exist.
 
-Get files from repository. See e.g. `mercator_2018.ncml <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/mercator_2018.ncml>`_
-Which is read by `namelist_2018.bdy <https://github.com/NOC-MSM/BoBEAS/blob/master/STARTFILES/OPEN_BOUNDARIES/namelist_2018.bdy>`_
+Get files from repository. See e.g. `mercator_2018.ncml <https://github.com/NOC-MSM/SANH/blob/master/STARTFILES/OPEN_BOUNDARIES/mercator_2018.ncml>`_
+Which is read by `namelist_2018.bdy <https://github.com/NOC-MSM/SANH/blob/master/STARTFILES/OPEN_BOUNDARIES/namelist_2018.bdy>`_
 
-Follow instructions to `install pynemo <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_
+Follow instructions to `install pynemo <https://github.com/NOC-MSM/SANH/wiki/install_pynemo>`_
 
 You are then ready to run the PyNEMO tool for the open boundary conditions.
 
@@ -292,7 +292,7 @@ You are then ready to run the PyNEMO tool for the open boundary conditions.
 Run PyNEMO
 ==========
 
-PyNEMO can be run on JASMIN. I `installed and tested <https://github.com/NOC-MSM/BoBEAS/wiki/install_pynemo>`_ it there
+PyNEMO can be run on JASMIN. I `installed and tested <https://github.com/NOC-MSM/SANH/wiki/install_pynemo>`_ it there
 though all the work was done on a local (livljobs) server. After generating the files
 I clip the velocities to keep things stable (there must have been a mismatch
 between the vertical masks which I haven't ironed out.)

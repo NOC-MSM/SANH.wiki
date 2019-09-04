@@ -30,7 +30,7 @@ Set some ARCHER paths
 
 ::
 
-  export CONFIG=BoBEAS
+  export CONFIG=SANH
   export WORK=/work/n01/n01
   export WDIR=$WORK/jelt/$CONFIG
   export INPUTS=$WDIR/INPUTS
@@ -46,7 +46,7 @@ Git clone the repositoty
 Clone the SCRIPTS and NAMELISTS_AND_FORTRAN_FILES folders::
 
   cd $WORK/$USER
-  git clone https://github.com/NOC-MSM/BoBEAS.git
+  git clone https://github.com/NOC-MSM/SANH.git
 
 
 
@@ -64,7 +64,7 @@ Get 1st Apr 2019 for initial conditions. In the following a file CMEMS_01042019_
 is generated with 3D T, S for the cut out (wish written it as YYMMDD, Doh)::
 
   livljobs4:
-  /projectsa/accord/BoBEAS/INPUTS
+  /projectsa/accord/SANH/INPUTS
   python -m pip install motuclient
 
   python -m motuclient --motu http://nrt.cmems-du.eu/motu-web/Motu --service-id GLOBAL_ANALYSIS_FORECAST_PHY_001_024-TDS --product-id global-analysis-forecast-phy-001-024 --longitude-min 60 --longitude-max 110 --latitude-min 0 --latitude-max 30 --date-min "2019-04-01 12:00:00" --date-max "2019-04-01 12:00:00" --depth-min 0.493 --depth-max 5727.918000000001 --variable thetao --variable so --out-name CMEMS_01042019_T_download.nc --user jpolton --pwd JeffPCMEMS2018
@@ -73,9 +73,9 @@ Unpack the netcdf offsets and compression (SCRIP tools don't like it). Copy
  parent file to ARCHER INPUTS::
 
   livljobs4
-  cd /projectsa/accord/BoBEAS/INPUTS/
+  cd /projectsa/accord/SANH/INPUTS/
   ncpdq -U CMEMS_01042019_T_download.nc CMEMS_01042019_T.nc
-  scp /projectsa/accord/BoBEAS/INPUTS/CMEMS_01042019_T.nc jelt@login.archer.ac.uk:/work/n01/n01/jelt/BoBEAS/INPUTS/.
+  scp /projectsa/accord/SANH/INPUTS/CMEMS_01042019_T.nc jelt@login.archer.ac.uk:/work/n01/n01/jelt/SANH/INPUTS/.
 
 
 
@@ -84,7 +84,7 @@ Use SCRIP tools to remap to the new grid
 
 Now do interpolation onto child lateral grid.  The ``scrip`` tools are built in ``TDIR``
 with a few modifications see
- `REPO:SCRIPTS/make_tools.sh <https://github.com/NOC-MSM/BoBEAS/blob/master/SCRIPTS/make_tools.sh>`_.
+ `REPO:SCRIPTS/make_tools.sh <https://github.com/NOC-MSM/SANH/blob/master/SCRIPTS/make_tools.sh>`_.
 Then
 ::
 
@@ -263,7 +263,7 @@ It is advisable to let NEMO do the details of vertical interpolation. Use SOSIE
   cd_out   = '.'
   !!
   csource  = 'CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024'
-  ctarget  = 'BoBEAS'
+  ctarget  = 'SANH'
   /
 
 Similarly for ``initcd_votemper.namelist``::
@@ -305,7 +305,7 @@ PBS submission script::
   make install
 
   #set up paths
-  cd /work/n01/n01/jelt/BoBEAS/INPUTS
+  cd /work/n01/n01/jelt/SANH/INPUTS
 
   /home/n01/n01/jelt/local/bin/sosie.x -f initcd_votemper.namelist
   /home/n01/n01/jelt/local/bin/sosie.x -f initcd_vosaline.namelist
@@ -325,9 +325,9 @@ Subsequent jobs could be in interactive mode::
 
 Whether as a serial job or from the command line, the temperature process creates::
 
-  sosie_mapping_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-BoBEAS.nc
-  votemper_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-BoBEAS_Apr2019.nc
-  vosaline_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-BoBEAS_Apr2019.nc
+  sosie_mapping_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-SANH.nc
+  votemper_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-SANH_Apr2019.nc
+  vosaline_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-SANH_Apr2019.nc
 
 Where the ``sosie_mapping*.nc`` file is created by the first sosie iteration only.
 
@@ -341,8 +341,8 @@ not on the target's hybrid vertical coordinates. These will be the initial condi
 NEMO can do on the fly vertical interpolation.
 It might be convenient to sym link them to::
 
-   ln -s vosaline_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-BoBEAS_Apr2019.nc initcd_vosaline.nc
-   ln -s votemper_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-BoBEAS_Apr2019.nc initcd_votemper.nc
+   ln -s vosaline_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-SANH_Apr2019.nc initcd_vosaline.nc
+   ln -s votemper_CMEMS-GLOBAL_ANALYSIS_FORECAST_PHY_001_024-SANH_Apr2019.nc initcd_votemper.nc
 
 NB These two files will have to be linked into the ICS dir in the EXP dir.
 
@@ -459,14 +459,14 @@ Running from rest T,S i used a short timestep of 30s for a day - ``namelist_cfg`
 Then I did a restart with dt=90s and run for the month - ``namelist_cfg``: cbf83e4a05915e6f7dd075e83495cf0815eb8a64
 
 The following binaries are on JASMIN, in
-``/gws/nopw/j04/campus/pseudoDropBox/BoBEAS/EXP_Apr19``
+``/gws/nopw/j04/campus/pseudoDropBox/SANH/EXP_Apr19``
 
 Boundary files:
   EXP_Apr16/OBC
-  BoBEAS_bdyT_y2019m04.nc
-  BoBEAS_bdyU_y2019m04.nc
-  BoBEAS_bdyV_y2019m04.nc
-  BoBEAS_bt_bdyT_y2019m04.nc
+  SANH_bdyT_y2019m04.nc
+  SANH_bdyU_y2019m04.nc
+  SANH_bdyV_y2019m04.nc
+  SANH_bt_bdyT_y2019m04.nc
 
 Initial condition:
   EXP_Apr16/ICS
@@ -477,8 +477,8 @@ Initial condition:
 
 Restart files (after 30hrs):
   EXP_Apr16/restarts
-  BoBEAS_00014400_restart????.nc
+  SANH_00014400_restart????.nc
 
 Tidal files:
   EXP_Apr19/TIDES
-  BoBEAS_bdytide_rotT*[TUV].nc
+  SANH_bdytide_rotT*[TUV].nc

@@ -1,6 +1,6 @@
 Welcome to the SANH wiki!
 ==============================================================================
-Setting up a Bay of Bengal and East Arabian Sea (BoBEAS) NEMO (pre)v4 configuration
+Setting up a Bay of Bengal and East Arabian Sea (SANH) NEMO (pre)v4 configuration
 ==============================================================================
 
 This page contains the original notes that Ash wrote to replicate his work. Some elements of this work have moved to their own pages in order to support python tooling:
@@ -24,14 +24,14 @@ Set up new config space::
 
 Get Git Repo::
 
-  git clone https://github.com/NOC-MSM/BoBEAS.git
+  git clone https://github.com/NOC-MSM/SANH.git
 
 Generate domain_cdf.nc file
 ===========================
 
 Run master script::
 
-  cd BoBEAS/SCRIPTS
+  cd SANH/SCRIPTS
   . main1.sh
 
 ::
@@ -67,11 +67,11 @@ Run master script::
 IMPORTANT
 =========
 
-Note for BoBEAS we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in `BoBEAS/SCRIPTS/bathymetry_fill.m` - place your bathymetry and this function in the same directory and execute twice. Hopefully someone clever can make it a python script. Put the updated bathy_meter.nc back into the ./DOMAIN/ directory on archer.
+Note for SANH we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in `SANH/SCRIPTS/bathymetry_fill.m` - place your bathymetry and this function in the same directory and execute twice. Hopefully someone clever can make it a python script. Put the updated bathy_meter.nc back into the ./DOMAIN/ directory on archer.
 
 Next build the ``domain_cfg.nc`` file::
 
-  cd BoBEAS/SCRIPTS
+  cd SANH/SCRIPTS
   . ./make_domain_cfg.sh
 
 Gets built in::
@@ -85,7 +85,7 @@ Generate tidal boundary forcing
 
 PyNEMO tidal forcing. First build pynemo for tides::
 
-  /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./setup_python_tide.sh
+  /work/n01/n01/jelt/SANH/SCRIPTS> . ./setup_python_tide.sh
 
 Make a couple of edits to make it use the FES dataset::
 
@@ -113,7 +113,7 @@ in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pyn
 
 Copy in relevant data and namelist files and execute pynemo to build tides::
 
-  /work/n01/n01/jelt/BoBEAS/SCRIPTS> . ./make_tides.sh
+  /work/n01/n01/jelt/SANH/SCRIPTS> . ./make_tides.sh
 
 This generates files::
 
@@ -129,16 +129,16 @@ Generate Surface forcing
 
 Go to livljobs6 :(
 
-Copy the appropriate .py and .sh files from `BoBEAS/SCRIPTS/` to somewhere with space::
+Copy the appropriate .py and .sh files from `SANH/SCRIPTS/` to somewhere with space::
 
- cp BoBEAS/SCRIPTS/Generate_NEMO_Forcing.py /scratch/jelt/BoBEAS/.
- cp BoBEAS/SCRIPTS/python_mask.py /scratch/jelt/BoBEAS/.
- cp BoBEAS/SCRIPTS/make_SBC_weights.sh /scratch/jelt/BoBEAS/.
- cp BoBEAS/SCRIPTS/make_SBC.sh /scratch/jelt/BoBEAS/.
+ cp SANH/SCRIPTS/Generate_NEMO_Forcing.py /scratch/jelt/SANH/.
+ cp SANH/SCRIPTS/python_mask.py /scratch/jelt/SANH/.
+ cp SANH/SCRIPTS/make_SBC_weights.sh /scratch/jelt/SANH/.
+ cp SANH/SCRIPTS/make_SBC.sh /scratch/jelt/SANH/.
 
 Run::
 
- cd /scratch/jelt/BoBEAS/
+ cd /scratch/jelt/SANH/
  . ./make_SBC.sh
 
 This pops out files::
@@ -155,7 +155,7 @@ Go back to archer :)
 Run (e.g.)::
 
   cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/
-  . /scratch/jelt/BoBEAS/make_SBC_weights.sh
+  . /scratch/jelt/SANH/make_SBC_weights.sh
 
 This will generate bilin and bicubic weights
 
@@ -186,7 +186,7 @@ The ingredients needed for this are::
   Temp_16_0000.nc   % Temperature from parent data - e.g. /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/TEMP16_dir/JAN/Temp_16_0000.nc
   Sal_16_0000.nc    % Salinity from parent data - e.g. /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/SAL16_dir/JAN/Sal_16_0000.nc
 
-The programmes to run are: % see BoBEAS/SCRIPTS ::
+The programmes to run are: % see SANH/SCRIPTS ::
 
   nemo_IC_temperature.m
 
@@ -201,7 +201,7 @@ This will generate initial condition files::
 Open Boundary Conditions
 ========================
 
-Parallel notes in development :https://github.com/NOC-MSM/BoBEAS/wiki/Open-boundary-conditions#open-boundary-conditions
+Parallel notes in development :https://github.com/NOC-MSM/SANH/wiki/Open-boundary-conditions#open-boundary-conditions
 
 The required inputs for this are::
 
@@ -254,14 +254,14 @@ Then inside each of these is a separate file for each day. e.g.::
   Sal_16_0031.nc
 
 *(The creation of monthly subdirectories and mv of files into these was done
-with ``BoBEAS/SCRIPTS/data_organiser16.sh``, and for years 2017, 2018, 2019. The
+with ``SANH/SCRIPTS/data_organiser16.sh``, and for years 2017, 2018, 2019. The
 variable name has to be updated for each field)*
 
 This format makes it somewhat easier to process with the Matlab parallel toolbox.
 
 In addition to the parent data and inputs files a number of matlab scripts are
  used (in sequence), being executed from within the appropriate parent data
-  directory % see `BoBEAS/SCRIPTS` ::
+  directory % see `SANH/SCRIPTS` ::
 
   obc_Sal.m
   obc_U.m
@@ -291,8 +291,8 @@ The ingredients for this are::
 
   coordinates.nc
   bathy_meter.nc
-  BoBEAS/SCRIPTS/river_maker.m
-  BoBEAS/SCRIPTS/Coast_finder.m
+  SANH/SCRIPTS/river_maker.m
+  SANH/SCRIPTS/Coast_finder.m
   coastal-stns-Vol-monthly.updated-oct2007.nc
 
 The last file is in `/projectsa/NEMO/ash/NEMO_INDIA/RIVERS/ash_nrct/rivers/DATA/`
@@ -338,11 +338,11 @@ To run NEMO, I have the following files in my run directory, which you can find 
 
   river_test.nc
 
-  namelist_ref % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/`
+  namelist_ref % from `SANH/NAMELISTS_AND_FORTRAN_FILES/`
 
-  namelist_cfg % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/`
+  namelist_cfg % from `SANH/NAMELISTS_AND_FORTRAN_FILES/`
 
-  run_script.pbs % from `BoBEAS/NAMELISTS_AND_FORTRAN_FILES/TIDES/`
+  run_script.pbs % from `SANH/NAMELISTS_AND_FORTRAN_FILES/TIDES/`
 
   fluxes/
 

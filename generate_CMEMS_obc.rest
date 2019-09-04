@@ -334,8 +334,8 @@ Running PyNEMO on livljobs
 
 JASMIN didn't have enough memory to complete the dev cycle / debugging (using
 global data sets) so I have
-rsynced the ``BOBEAS/INPUTS`` directory to Liverpool and proceeded from there. (For
-my interest: ``$INPUTS = /projectsa/accord/BOBEAS/INPUTS/``)::
+rsynced the ``SANH/INPUTS`` directory to Liverpool and proceeded from there. (For
+my interest: ``$INPUTS = /projectsa/accord/SANH_jelt/INPUTS/``)::
 
   cd $INPUTS
 
@@ -343,16 +343,16 @@ my interest: ``$INPUTS = /projectsa/accord/BOBEAS/INPUTS/``)::
   source activate nrct_env
   export LD_LIBRARY_PATH=/usr/lib/jvm/jre-1.7.0-openjdk.x86_64/lib/amd64/server:$LD_LIBRARY_PATH
 
-  pynemo -s namelist_2018.bdy
+  pynemo -s namelist_2016.bdy
 
 
 
-This should produce a year of monthly files like (here for Jan 2018)::
+This should produce a year of monthly files like (here for Jan 2016)::
 
-  BoBEAS_bt_bdyT_y2018m01.nc
-  BoBEAS_bdyT_y2018m01.nc
-  BoBEAS_bdyU_y2018m01.nc
-  BoBEAS_bdyV_y2018m01.nc
+  SANH_bt_bdyT_y2016m01.nc
+  SANH_bdyT_y2016m01.nc
+  SANH_bdyU_y2016m01.nc
+  SANH_bdyV_y2016m01.nc
 
 
 

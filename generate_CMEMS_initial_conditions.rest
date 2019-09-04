@@ -61,7 +61,14 @@ Define a rough cut box::
 
 NB Aim: Get the data (1st Apr 2019 - 10 May 2019).
 Get 1st Apr 2019 for initial conditions. In the following a file CMEMS_01042019_T.nc
-is generated with 3D T, S for the cut out (wish written it as YYMMDD, Doh)::
+is generated with 3D T, S for the cut out (wish written it as YYMMDD, Doh).
+
+First (if necessary create a new python environment so that you can install motuclient)::
+
+  conda create —name motu_env python=3.7 anaconda
+  source activate motu_env
+
+Then install motuclient::
 
   livljobs4:
   /projectsa/accord/SANH/INPUTS

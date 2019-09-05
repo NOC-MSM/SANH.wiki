@@ -122,7 +122,7 @@ Similarly for the *vosaline.nc file::
   &grid_inputs
     input_file = 'CMEMS_01042019_T.nc'
     ...
-    input_name = "vosaline"
+    input_name = "so"
   ...
 
   &interp_inputs

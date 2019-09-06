@@ -127,6 +127,12 @@ This generates files::
 Generate Surface forcing
 ========================
 
+Obtain prebuilt files from:
+
+:http://gws-access.ceda.ac.uk/public/accord/SANH_workshop/
+
+Otherwise make your own with the following template:
+
 Go to livljobs6 :(
 
 Copy the appropriate .py and .sh files from `SANH/SCRIPTS/` to somewhere with space::
@@ -168,124 +174,48 @@ This pops out files::
 Generate Initial Conditions and Open Boundary Conditions
 ========================================================
 
-I couldn't get a stable initial condition or open boundary conditions using python tools on archer. I resorted to Matlab scripts to generate these files. However, ICs and OBCs should be consistent with each other, so it was worth rewriting generating scripts.
-
-The parent data (Met Office 1/12 degree global ocean) can be found in::
-
-  /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/*_dir
-
-And was downloaded from the COPERNICUS service.
+Use parent data from Met Office 1/12 degree global ocean, which can be found openly
+available through the COPERNICUS service.
 
 Initial Conditions
 ==================
 
-The ingredients needed for this are::
+See separate pages
 
-  domain_cfg.nc     % From your NEMO grid
+:https://github.com/NOC-MSM/SANH/wiki/generate_CMEMS_initial_conditions
 
-  Temp_16_0000.nc   % Temperature from parent data - e.g. /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/TEMP16_dir/JAN/Temp_16_0000.nc
-  Sal_16_0000.nc    % Salinity from parent data - e.g. /projectsa/NEMO/ash/NEMO_INDIA/BOUNDARY_FORCING/SAL16_dir/JAN/Sal_16_0000.nc
-
-The programmes to run are: % see SANH/SCRIPTS ::
-
-  nemo_IC_temperature.m
-
-  nemo_IC_salinity.m
-
-This will generate initial condition files::
+In summary this will generate initial condition files::
 
   initcd_votemper.nc
 
   initcd_vosaline.nc
 
+
 Open Boundary Conditions
 ========================
 
-Parallel notes in development :https://github.com/NOC-MSM/SANH/wiki/Open-boundary-conditions#open-boundary-conditions
+See separate page
 
-The required inputs for this are::
+:https://github.com/NOC-MSM/SANH/wiki/generate_CMEMS_obc
 
-  coordinates.bdy.nc % Which is produced when you make generate tidal forcing
+In summary this will generate initial condition files (e.g for Jan 2016)::
 
-  domain_cfg.nc
+  SANH_bt_bdyT_y2016m01.nc
+  SANH_bdyT_y2016m01.nc
+  SANH_bdyU_y2016m01.nc
+  SANH_bdyV_y2016m01.nc
 
-  bathy_meter.nc
-
-
-Along with the Parent data and matlab execution scripts which must all be copied into a common directory::
-
-  cd /work/n01/n01/$USER/INDIAN_OCEAN_AUTO/BOUNDARY_FORCING
-
-The parent data used are 2 years of daily fields from the COPERNICUS service structured into yearly directories, by variable, as follows::
-
-  SAL16_dir
-  SAL17_dir
-  SAL18_dir
-  SAL19_dir
-  SSH16_dir
-  SSH17_dir
-  SSH18_dir
-  SSH19_dir
-  TEMP16_dir
-  TEMP17_dir
-  TEMP18_dir
-  TEMP19_dir
-  U016_dir
-  U017_dir
-  U018_dir
-  U019_dir
-  V016_dir
-  V017_dir
-  V018_dir
-  V019_dir
-
-In each directory exists monthly subdirectories::
-
-  JAN
-  FEB
-  ...
-  DEC
-
-Then inside each of these is a separate file for each day. e.g.::
-
-  Sal_16_0000.nc
-  Sal_16_0001.nc
-  ...
-  Sal_16_0031.nc
-
-*(The creation of monthly subdirectories and mv of files into these was done
-with ``SANH/SCRIPTS/data_organiser16.sh``, and for years 2017, 2018, 2019. The
-variable name has to be updated for each field)*
-
-This format makes it somewhat easier to process with the Matlab parallel toolbox.
-
-In addition to the parent data and inputs files a number of matlab scripts are
- used (in sequence), being executed from within the appropriate parent data
-  directory % see `SANH/SCRIPTS` ::
-
-  obc_Sal.m
-  obc_U.m
-  obc_V.m
-  obc_Temp.m
-  obc_SSH.m
-  COPERNICUS_INTERP.sh
-  COPERNICUS_INTERP_SSH.sh
-
-For each programme except the COPERNICUS* ones, change the following two lines for which year you want to process, e.g.::
-
-  Input_directory='SAL17_dir';    % Input file directory
-  year = '2017';                  % e.g. 'INDIAN_bdy_SAL_y2017...'
-
-This takes a loooong time as the interpolation is expensive.
-
-This generates (12 x 5) files per year of the form::
-
-  INDIAN_bdy_*
 
 
 
 Rivers
 ======
+
+Obtain prebuilt files from:
+
+:http://gws-access.ceda.ac.uk/public/accord/SANH_workshop/
+
+Otherwise make your own with the following template:
 
 The ingredients for this are::
 
@@ -307,8 +237,9 @@ this generates::
 Running NEMO
 ============
 
-To run NEMO, I have the following files in my run directory, which you can find in e.g.
-`/work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/RUN_DIRECTORY/INDIAN_OCEAN_AUTO`::
+To run NEMO, I have the following files in the EXPeriment run directory, which you can find in e.g.
+`/work/n01/n01/jenjar93/BoBEAS/EXP_2016`
+(previously /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/RUN_DIRECTORY/INDIAN_OCEAN_AUTO`)::
 
   file_def_nemo.xml
 
@@ -338,11 +269,13 @@ To run NEMO, I have the following files in my run directory, which you can find 
 
   river_test.nc
 
-  namelist_ref % from `SANH/NAMELISTS_AND_FORTRAN_FILES/`
+  namelist_ref
 
-  namelist_cfg % from `SANH/NAMELISTS_AND_FORTRAN_FILES/`
+  namelist_cfg
 
-  run_script.pbs % from `SANH/NAMELISTS_AND_FORTRAN_FILES/TIDES/`
+  run_script_short.pbs % for up to 20 min short runs
+
+  run_script.pbs % for up to 12 hour long runs
 
   fluxes/
 
@@ -368,17 +301,17 @@ Inside ICS::
 
 Inside TIDES::
 
-  INDIAN_bdytide_rotT*
+  SANH_bdytide_rotT*
 
 Inside OBC::
 
-  INDIAN_bdy_*
+  SANH_bdy_*
 
 Inside restarts: Empty, but it will crash if you don't have this directory!
 
 
 Once you have your ingredients in this directory::
 
-  qsub run_script.pbs
+  qsub run_script_short.pbs
 
 and cross your fingers!

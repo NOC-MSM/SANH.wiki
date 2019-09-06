@@ -123,14 +123,12 @@ Execute pynemo to build tides::
 
   /work/n01/n01/jelt/SANH/SCRIPTS> . ./make_tides.sh
 
-This generates files::
+This generates files (and takes > 1 hr) ::
 
   INDIAN_bdytide_rotT*
   coordinates.bdy.nc
 
-NB1: This take a good while (> 1hr)  
-
-NB2: Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*
+*NB: Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*
 
 
 

@@ -180,7 +180,11 @@ available through the COPERNICUS service.
 Initial Conditions
 ==================
 
-See separate pages
+Obtain prebuilt files from:
+
+:http://gws-access.ceda.ac.uk/public/accord/SANH_workshop/
+
+Otherwise make your own with the following template through the separate page:
 
 :https://github.com/NOC-MSM/SANH/wiki/generate_CMEMS_initial_conditions
 
@@ -194,7 +198,11 @@ In summary this will generate initial condition files::
 Open Boundary Conditions
 ========================
 
-See separate page
+Obtain prebuilt files from:
+
+:http://gws-access.ceda.ac.uk/public/accord/SANH_workshop/
+
+Otherwise make your own with the following template through the separate page:
 
 :https://github.com/NOC-MSM/SANH/wiki/generate_CMEMS_obc
 

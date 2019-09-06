@@ -111,7 +111,15 @@ in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pyn
 
 in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tidefes_extract_HC.py`
 
-Copy in relevant data and namelist files and execute pynemo to build tides::
+Copy in relevant data and namelist files into your Tidal Forcing directory::
+
+  cp $GFILE/TIDAL_FORCING/* $TIDE/
+
+Edit the namelist so it knows to use the bdy_mask.nc file (prebuilt or freshly made and copied to the Tide directory)::
+   
+  ln_mask_file = .true  
+
+Execute pynemo to build tides::
 
   /work/n01/n01/jelt/SANH/SCRIPTS> . ./make_tides.sh
 

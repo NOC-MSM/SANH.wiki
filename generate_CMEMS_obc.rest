@@ -10,7 +10,9 @@ CMEMS Copernicus data (and, optionally, FES2014 tidal data).
 * parent data on JASMIN / livljobs6.
 * Generate multiple years in yearly blocks.
 
-* Data access command::
+* Data access command
+
+::
 
   python -m motuclient --motu http://nrt.cmems-du.eu/motu-web/Motu --service-id GLOBAL_ANALYSIS_FORECAST_PHY_001_024-TDS --product-id global-analysis-forecast-phy-001-024 --longitude-min 60 --longitude-max 110 --latitude-min 0 --latitude-max 30 --date-min "2016-01-01 12:00:00" --date-max "2016-01-02 12:00:00" --depth-min 0.493 --depth-max 5727.918000000001 --variable thetao --variable so --variable zos --variable uo --variable vo --out-dir <OUTPUT_DIRECTORY> --out-name <OUTPUT_FILENAME> --user <USERNAME> --pwd <PASSWORD>
 
@@ -61,12 +63,16 @@ the source of bathymetry in the ``domain_cfg.nc`` file, but it is hard to recove
 what Ash did so I will reverse engineer it). First create a variable of the
 appropriate name, dimension and type::
 
+  #module load nco/gcc/4.4.2.ncwa # Load module e.g as here for livljobs
+
   ncks -v bottom_level,nav_lon,nav_lat domain_cfg.nc tmp.nc
   ncrename -h -v bottom_level,Bathymetry tmp.nc tmp2.nc
   ncwa -a t tmp2.nc tmp3.nc
   ncap2 -s 'Bathymetry=float(Bathymetry)' tmp3.nc fake_bathy.nc
 
 In python. Reconstruct bathymetry by summing e3w::
+
+  #module load anaconda # Load module e.g as here for livljobs
 
   import netCDF4
   import numpy as np
@@ -105,6 +111,8 @@ template from domain_cfg.nc and then modify as desired around the boundary.
 Maked the entire boundary "land=0", except for the wet bits along the southern boundary
 which are "mask=-1"::
 
+  #module load nco/gcc/4.4.2.ncwa # Load module e.g as here for livljobs
+
   rm -f bdy_mask.nc tmp[12].nc
   ncks -v top_level domain_cfg.nc tmp1.nc
   ncrename -h -v top_level,mask tmp1.nc tmp2.nc
@@ -112,6 +120,8 @@ which are "mask=-1"::
   rm -f tmp[12].nc
 
 Then in python::
+
+  #module load anaconda # Load module e.g as here for livljobs
 
   import netCDF4
   import numpy as np

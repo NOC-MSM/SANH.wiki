@@ -128,7 +128,9 @@ This generates files::
   INDIAN_bdytide_rotT*
   coordinates.bdy.nc
 
-*NB Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*
+NB1: This take a good while (> 1hr)  
+
+NB2: Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*
 
 
 

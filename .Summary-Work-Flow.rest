@@ -125,7 +125,7 @@ Execute pynemo to build tides::
 
 This generates files (and takes > 1 hr) ::
 
-  INDIAN_bdytide_rotT*
+  SANH_bdytide_rotT*
   coordinates.bdy.nc
 
 *NB: Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*

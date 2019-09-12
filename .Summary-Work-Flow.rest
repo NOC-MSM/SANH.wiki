@@ -119,7 +119,7 @@ The mask file (bdy_mask.nc) can be copied into your tides directory::
 
   cp /work/n01/n01/jenjar93/SANH_2/TIDAL_FORCING/bdy_mask.nc $TIDE
 
-Or can be freshly built using the following in python::
+Or can be freshly built using the following in python (remember to copy over the domain_cfg.nc and bathy_meter.nc into your tides directory first)::
 
    module load anaconda 
 

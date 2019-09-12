@@ -173,7 +173,7 @@ And then (finally) in python::
   dset.close()
 
 
-Once you have the bdy_mask.nc file, edit the namelist so it knows to use the file (prebuilt or freshly made and stored in your Tidal Forcing directory)::
+Once you have the bdy_mask.nc file, edit the namelist so it knows to use the file::
    
   ln_mask_file = .true  
 

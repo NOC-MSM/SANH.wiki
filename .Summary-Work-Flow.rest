@@ -67,7 +67,7 @@ Run master script::
 IMPORTANT
 =========
 
-Note for SANH we have created bespoke coordinates for the domain. To change the domain, the coordinates need to be changed in the domain namelist file
+Note for SANH we have created bespoke coordinates for the domain. To change the domain, the coordinates need to be changed in the domain namelist file and the coordinates file
 
 Next build the ``domain_cfg.nc`` file::
 

@@ -173,13 +173,13 @@ And then (finally) in python::
   dset.close()
 
 
-Once you have the bdy_mash.nc file, edit the namelist so it knows to use the file (prebuilt or freshly made and copied to the Tide directory)::
+Once you have the bdy_mask.nc file, edit the namelist so it knows to use the file (prebuilt or freshly made and stored in your Tidal Forcing directory)::
    
   ln_mask_file = .true  
 
 Execute pynemo to build tides::
 
-  /work/n01/n01/jelt/SANH/SCRIPTS> . ./make_tides.sh
+  $WDIR/SCRIPTS> . ./make_tides.sh
 
 This generates files (and takes > 1 hr) ::
 

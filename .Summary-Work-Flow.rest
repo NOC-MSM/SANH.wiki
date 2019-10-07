@@ -68,7 +68,7 @@ Run master script::
 IMPORTANT
 =========
 
-Note for SANH we have created bespoke coordinates for the domain. Copy over the default ``namelist_cfg`` file needed to create the domain. Overwrite the ``namelist_cfg`` with the same coordinates before continuing::
+Note for SANH we have created bespoke coordinates for the domain. Copy over the default ``namelist_cfg`` file needed to create the domain and overwrite with the same coordinates::
 
   cp $GFILE/BATH/namelist_cfg $DOMAIN
 

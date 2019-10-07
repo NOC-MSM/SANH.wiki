@@ -114,7 +114,7 @@ in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pyn
 
              self.V_dataset = Dataset('/work/n01/n01/ashbre/GENERIC_NEMO_FILES/FES2014/northward_velocity/' +con.lower()+ '.nc')
 
-in `~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tidefes_extract_HC.py`
+in ``~/.conda/envs/nrct_tide/lib/python2.7/site-packages/pynemo-0.2-py2.7.egg/pynemo/tide/fes_extract_HC.py``
 
 Copy in relevant data and namelist files into your Tidal Forcing directory::
 

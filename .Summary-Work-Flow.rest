@@ -67,7 +67,7 @@ Run master script::
 IMPORTANT
 =========
 
-Note for SANH we want to remove redundant water connected to the eastern boundary. Unfortunately, I only have a matlab script, which can be found in `SANH/SCRIPTS/bathymetry_fill.m` - place your bathymetry and this function in the same directory and execute twice. Hopefully someone clever can make it a python script. Put the updated bathy_meter.nc back into the ./DOMAIN/ directory on archer.
+Note for SANH we have created bespoke coordinates for the domain. To change the domain, the coordinates need to be changed in the domain namelist file and the coordinates file
 
 Next build the ``domain_cfg.nc`` file::
 
@@ -115,20 +115,76 @@ Copy in relevant data and namelist files into your Tidal Forcing directory::
 
   cp $GFILE/TIDAL_FORCING/* $TIDE/
 
-Edit the namelist so it knows to use the bdy_mask.nc file (prebuilt or freshly made and copied to the Tide directory)::
+The mask file (bdy_mask.nc) can be copied into your tides directory::
+
+  cp /work/n01/n01/jenjar93/SANH_2/TIDAL_FORCING/bdy_mask.nc $TIDE
+
+Or can be freshly built using the following in python (remember to copy over the domain_cfg.nc and bathy_meter.nc into your tides directory first)::
+
+   module load anaconda 
+
+   import netCDF4
+   import numpy as np
+   dset = netCDF4.Dataset('domain_cfg.nc','r')
+   dout = netCDF4.Dataset('bathy_meter.nc','a')
+   [ny,nx] = np.shape(dset.variables['nav_lat'][:])
+
+   #e3w = dset.variables['e3w_0'][:].squeeze() # z,y,x
+   e3t = dset.variables['e3t_0'][:].squeeze() # z,y,x
+   bathymetry = np.zeros((ny,nx))
+
+   bottom_level = dset.variables['bottom_level'][:].squeeze() # y,x
+    for i in range(nx):
+     for j in range(ny):
+      bathymetry[j,i] = np.sum(e3t[0:bottom_level[j,i],j,i],0)
+      #bathymetry[j,i] = np.sum(e3w[0:bottom_level[j,i],j,i],0)
+
+   dout.variables['Bathymetry'][:,:] = np.squeeze(bathymetry)
+
+   dset.close()
+   dout.close()
+
+Then in Archer:: 
+
+  rm -f bdy_mask.nc tmp[12].nc
+  ncks -v top_level domain_cfg.nc tmp1.nc
+  ncrename -h -v top_level,mask tmp1.nc tmp2.nc
+  ncwa -a t tmp2.nc bdy_mask.nc
+  rm -f tmp[12].nc
+
+And then (finally) in python:: 
+
+  import netCDF4 
+  import numpy as np
+  dset = netCDF4.Dataset('bdy_mask.nc','a')
+  [ny,nx] = np.shape(dset.variables['mask'][:])
+  for i in range(nx):
+    if dset.variables['mask'][1,i] == 1:
+      dset.variables['mask'][0,i] = -1
+    else:
+      dset.variables['mask'][0,i] = 0
+
+  for j in range(ny):
+    if dset.variables['mask'][j,1] == 1:
+      dset.variables['mask'][j,0] = -1
+    else:
+      dset.variables['mask'][j,0] = 0
+
+  dset.close()
+
+
+Once you have the bdy_mask.nc file, edit the namelist so it knows to use the file::
    
   ln_mask_file = .true  
 
 Execute pynemo to build tides::
 
-  /work/n01/n01/jelt/SANH/SCRIPTS> . ./make_tides.sh
+  $WDIR/SCRIPTS> . ./make_tides.sh
 
 This generates files (and takes > 1 hr) ::
 
-  INDIAN_bdytide_rotT*
+  SANH_bdytide_rotT*
   coordinates.bdy.nc
-
-*NB: Had some issues with PYTHONPATH pointing to the correct place. Things were redefined in ``~/.condarc``. So moved that file somewhere safe for the time being*
 
 
 

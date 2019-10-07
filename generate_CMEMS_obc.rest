@@ -305,7 +305,8 @@ Run PyNEMO
 PyNEMO can be run on JASMIN. I `installed and tested <https://github.com/NOC-MSM/SANH/wiki/install_pynemo>`_ it there
 though all the work was done on a local (livljobs) server. After generating the files
 I clip the velocities to keep things stable (there must have been a mismatch
-between the vertical masks which I haven't ironed out.)
+between the vertical masks which I haven't ironed out.) **NB at this time for 3D boundary conditions PyNEMO is build on the ORCA0083 branch. To generate tides PyNEMO is build using the Generalise-tide-input branch**.
+
 
 
 

@@ -3,13 +3,12 @@ Welcome to the SANH wiki!
 Setting up a Bay of Bengal and East Arabian Sea (SANH) NEMO (pre)v4 configuration
 ==============================================================================
 
-This page contains the original notes that Ash wrote to replicate his work. Some elements of this work have moved to their own pages in order to support python tooling:
+This page contains notes on how to run the NEMO model for the SANH configuration. Some elements of this work have moved to their own pages in order to support python tooling:
 
-* Recipe to build a initial condition from CMEMS data `<generate_CMEMS_initial_conditions>`_
-* Recipe to build a open boundaries (T,S,u,v) from CMEMS data `<generate_CMEMS_obc>`_
-* Recipe to build PyNEMO tool for the open boundaries `<install_pynemo>`_
-* Description of the netcdf files stored on JASMIN (boundary files, inital conditions, etc) `<JASMIN_data_storage>`_
+* Recipe to build an initial condition from ORCA data `<generate_CMEMS_initial_conditions>`_
+* Recipe to build an open boundaries (T,S,u,v) from ORCA data `<generate_CMEMS_obc>`_
 
+N/B: This model configuration uses bathymetry, initial and boundary condition data from ORCA to support open boundaries. Due to issues with pynemo, a smaller sub-domain of the larger SANH domain has also been used. 
 ---
 
 
@@ -32,7 +31,7 @@ Generate domain_cdf.nc file
 Run master script::
 
   cd SANH/SCRIPTS
-  . main1.sh
+  . main_setup1.sh
 
 ::
 
@@ -59,7 +58,9 @@ Run master script::
  echo "Removing land"
  . ./fix_elevation.sh                             >> main_output.txt 2>&1
  echo "Interpolating GEBCO on to our domain"
- . ./interpolate_gebco.sh                         >> main_output.txt 2>&1
+ . ./interpolate_gebco.sh                         >> main_output.txt 2>&1 
+ echo "Interpolating ORCA12 on to our domain"     
+ . ./interpolate_ORCA12.sh                        >> main_output.txt 2>&1
  echo "We stop here. Inspect bathy_meter.nc in "
  $DOMAIN
  echo "Before continuing to make domain_cfg.nc in the next step."
@@ -67,12 +68,14 @@ Run master script::
 IMPORTANT
 =========
 
-Note for SANH we have created bespoke coordinates for the domain. To change the domain, the coordinates need to be changed in the domain namelist file and the coordinates file
+Note for SANH we have created bespoke coordinates for the domain. Copy over the default ``namelist_cfg`` file needed to create the domain. Overwrite the ``namelist_cfg`` with the same coordinates before continuing:
+
+  cp $GFILE/BATH/namelist_cfg $DOMAIN
 
 Next build the ``domain_cfg.nc`` file::
 
   cd SANH/SCRIPTS
-  . ./make_domain_cfg.sh
+  . ./create_domain1.sh
 
 Gets built in::
 
@@ -80,12 +83,14 @@ Gets built in::
 
 and stores files in `/work/n01/n01/$USER/$CONFIG/DOMAIN`
 
+
+
 Generate tidal boundary forcing
 ===============================
 
 PyNEMO tidal forcing. First build pynemo for tides::
 
-  /work/n01/n01/jelt/SANH/SCRIPTS> . ./setup_python_tide.sh
+  cd $SCRIPTS> . ./setup_python_tide.sh
 
 Make a couple of edits to make it use the FES dataset::
 
@@ -115,11 +120,7 @@ Copy in relevant data and namelist files into your Tidal Forcing directory::
 
   cp $GFILE/TIDAL_FORCING/* $TIDE/
 
-The mask file (bdy_mask.nc) can be copied into your tides directory::
-
-  cp /work/n01/n01/jenjar93/SANH_2/TIDAL_FORCING/bdy_mask.nc $TIDE
-
-Or can be freshly built using the following in python (remember to copy over the domain_cfg.nc and bathy_meter.nc into your tides directory first)::
+The mask file can be freshly built using the following in python (copy over the ``domain_cfg.nc`` and ``bathy_meter.nc`` into your tides directory first)::
 
    module load anaconda 
 

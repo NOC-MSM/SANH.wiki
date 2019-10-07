@@ -57,8 +57,8 @@ Run master script::
  . ./load_modules_2.sh                            >> main_output.txt 2>&1
  echo "Removing land"
  . ./fix_elevation.sh                             >> main_output.txt 2>&1
- echo "Interpolating GEBCO on to our domain"
- . ./interpolate_gebco.sh                         >> main_output.txt 2>&1 
+ #echo "Interpolating GEBCO on to our domain"
+ #. ./interpolate_gebco.sh                         >> main_output.txt 2>&1 
  echo "Interpolating ORCA12 on to our domain"     
  . ./interpolate_ORCA12.sh                        >> main_output.txt 2>&1
  echo "We stop here. Inspect bathy_meter.nc in "

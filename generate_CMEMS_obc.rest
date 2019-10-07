@@ -148,12 +148,12 @@ Pynemo expects the parent grid coordinates to come from model output and therefo
 have a singleton time dimension...
 
 Preprocess the parent coordinates file so that it has a time dimension [t,y,x].
-For now, this is easier than fixing pynemo to accept generalised dimensional
- files::
+For now, this is easier than fixing pynemo to accept generalised dimensional files::
 
   livljobs6:
   module load nco/gcc/4.4.2.ncwa
-  ncap2 -s 'defdim("time",1);time[time]=74875.0;t@long_name="Dummy time"' -O GLO-MFC_001_024_coordinates.nc tmp.nc
+  ncks -d longitude,60.,110. -d latitude,0.,30. GLO-MFC_001_024_coordinates.nc cut_coordinates.nc
+  ncap2 -s 'defdim("time",1);time[time]=74875.0;t@long_name="Dummy time"' -O cut_coordinates.nc tmp.nc
 
 Then add the time dimension to latitude and longitude variables, recreating the glamt and gphit::
 

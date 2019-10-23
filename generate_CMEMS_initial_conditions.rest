@@ -5,7 +5,7 @@ Generate Initial conditions from CMEMS data
 *(23 Oct 2019)*
 
 To use initial conditions from an existing CMEMS T,S field you might need to do a bit
-of interpolation. In my experience, the vertical interpolation can be done through an older version of Sosie. For this configuration, the initial conditions need to have 75 depth levels. Sosie v3 (the newest version) creates 50 depth levels, which does not work. Sosie v3-beta creates 75 depth levels, which does work and is the method described below. The namelists for each Sosie version are very different, so it's important to use the right one. A way to get the new version of Sosie to work is currently being looked at; in the mean time, stick with the older version.
+of interpolation. In my experience, the vertical interpolation can be done through an older version of Sosie. For this configuration, the initial conditions need to have 75 depth levels, yet Sosie v3 (the newest version) creates 50 depth levels and so does not work. Sosie v3-beta creates 75 depth levels, which does work and is the method described below. The namelists for each Sosie version are very different, so it's important to use the right one. A way to get the new version of Sosie to work is currently being looked at; in the mean time, stick with v3-beta
 
 
 Building T,S field initial conditions from existing fields

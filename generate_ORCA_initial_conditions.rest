@@ -1,4 +1,4 @@
-Generate Initial conditions from CMEMS data
+Generate Initial conditions from ORCA data
 +++++++++++++++++++++++++++++++++++++++++++
 +++++++++++++++++++++++++++++++++++++++++++
 

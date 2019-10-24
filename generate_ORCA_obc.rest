@@ -105,7 +105,7 @@ You are then ready to run the PyNEMO tool for the open boundary conditions.
 
 Running PyNEMO on livljobs
 --------------------------
-
+::
   cd $OBC
 
   module load anaconda/2.1.0  # Want python2

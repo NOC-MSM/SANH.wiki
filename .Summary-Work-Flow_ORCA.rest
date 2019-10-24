@@ -8,7 +8,7 @@ This page contains notes on how to run the NEMO model for the SANH configuration
 * Recipe to build an initial condition from ORCA data `<generate_CMEMS_initial_conditions>`_
 * Recipe to build an open boundaries (T,S,u,v) from ORCA data `<generate_CMEMS_obc>`_
 
-N/B: This model configuration uses bathymetry, initial and boundary condition data from ORCA to support open boundaries. Due to issues with pynemo, a smaller sub-domain of the larger SANH domain has also been used. 
+N/B: This model configuration uses bathymetry, initial and boundary condition data from ORCA to support open boundaries. Due to issues with wrapping coodinates in PyNEMO, a smaller sub-domain of the larger SANH domain has also been used. 
 ---
 
 
@@ -28,14 +28,12 @@ Get Git Repo::
 Generate domain_cdf.nc file
 ===========================
 
-Run master script::
+Run master script ::
 
   cd SANH/SCRIPTS
   . main_setup1.sh
 
-::
-
- less main1.sh
+Which has :: 
 
  echo "Making Paths"
  . ./make_paths.sh                                 > main_output.txt 2>&1
@@ -56,33 +54,46 @@ Run master script::
  echo "Loading other netcdf modules"
  . ./load_modules_2.sh                            >> main_output.txt 2>&1
  echo "Removing land"
- . ./fix_elevation.sh                             >> main_output.txt 2>&1
+ #. ./fix_elevation.sh                             >> main_output.txt 2>&1
+ . ./fix_elevation_ORCA.sh                        >> main_output.txt 2>&1
  #echo "Interpolating GEBCO on to our domain"
- #. ./interpolate_gebco.sh                         >> main_output.txt 2>&1 
- echo "Interpolating ORCA12 on to our domain"     
+ #. ./interpolate_gebco.sh                         >> main_output.txt 2>&1
+ echo "Interpolating ORCA12 on to our domain"
  . ./interpolate_ORCA12.sh                        >> main_output.txt 2>&1
- echo "We stop here. Inspect bathy_meter.nc in "
- $DOMAIN
- echo "Before continuing to make domain_cfg.nc in the next step."
+ echo "DONE"
+
+Note that this uses ORCA bathymetry at 1/12 degree resolution. For higher resolution bathymetry, use the ``fix_elevation.sh`` and ``interpolate_gebco.sh`` scripts instead.
 
 IMPORTANT
 =========
 
-Note for SANH we have created bespoke coordinates for the domain. Copy over the default ``namelist_cfg`` file needed to create the domain and overwrite with the same coordinates::
+For the domain, copy over the namelist file into your DOMAIN directory ::
 
   cp $GFILE/BATH/namelist_cfg $DOMAIN
 
-Next build the ``domain_cfg.nc`` file::
+Note that the namelist_cfg file always needs to corresponds to the dimensions of the coordinates file ::
 
-  cd SANH/SCRIPTS
+   cp_cfg      =  "orca"   !  name of the configuration
+   jp_cfg      =      12   !  resolution of the configuration
+   jpidta      =     154   !  1st lateral dimension ( >= jpi )
+   jpjdta      =     254   !  2nd    "         "    ( >= jpj )
+   jpkdta      =      75   !  number of levels      ( >= jpk )
+   jpiglo      =     154   !  1st dimension of global domain --> i =jpidta
+   jpjglo      =     254   !  2nd    -                  -    --> j  =jpjdta
+
+
+Next link the appropriate files to the $TOOLS directory ::
+
+  cd $SCRIPTS
   . ./create_domain1.sh
 
-Gets built in::
+Build the ``domain_cfg.nc`` file using ::
 
-  /work/n01/n01/$USER/NEMO/trunk_NEMOGCM_r8395/TOOLS/DOMAINcfg
+   . ./create_domain2.sh
 
-and stores files in `/work/n01/n01/$USER/$CONFIG/DOMAIN`
+Once completed, copy over the file to your $DOMAIN directory ::
 
+   cp $TDIR/DOMAINcfg/domain_cfg.nc $DOMAIN/domain_cfg_ORCA12.nc
 
 
 Generate tidal boundary forcing
@@ -92,7 +103,7 @@ PyNEMO tidal forcing. First build pynemo for tides::
 
   cd $SCRIPTS> . ./setup_python_tide.sh
 
-Make a couple of edits to make it use the FES dataset::
+Make a couple of edits to make it use the FES dataset ::
 
   tide_src = 'FES' # Implemented alternative tidal source dataset.
   #tide_src = 'TPXO' # Implemented alternative tidal source dataset.
@@ -120,9 +131,11 @@ Copy in relevant data and namelist files into your Tidal Forcing directory::
 
   cp $GFILE/TIDAL_FORCING/* $TIDE/
 
-The mask file can be freshly built using the following in python (copy over the ``domain_cfg.nc`` and ``bathy_meter.nc`` into your tides directory first)::
-
+For the tides, we need to create a mask file ::
+   
+   cd $DOMAIN
    module load anaconda 
+   python 
 
    import netCDF4
    import numpy as np
@@ -149,40 +162,45 @@ Then in Archer::
 
   rm -f bdy_mask.nc tmp[12].nc
   ncks -v top_level domain_cfg.nc tmp1.nc
-  ncrename -h -v top_level,msk tmp1.nc tmp2.nc
+  ncrename -h -v top_level,mask tmp1.nc tmp2.nc
   ncwa -a t tmp2.nc bdy_mask.nc
   rm -f tmp[12].nc
 
-And then (finally) in python:: 
+And then back in python:: 
 
   import netCDF4 
   import numpy as np
   dset = netCDF4.Dataset('bdy_mask.nc','a')
   [ny,nx] = np.shape(dset.variables['mask'][:])
   for i in range(nx):
-    if dset.variables['msk'][1,i] == 1:
-      dset.variables['msk'][0,i] = -1
+    if dset.variables['mask'][1,i] == 1:
+      dset.variables['mask'][0,i] = -1
     else:
-      dset.variables['msk'][0,i] = 0
+      dset.variables['mask'][0,i] = 0
 
   for j in range(ny):
-    if dset.variables['msk'][j,1] == 1:
-      dset.variables['msk'][j,0] = -1
+    if dset.variables['mask'][j,1] == 1:
+      dset.variables['mask'][j,0] = -1
     else:
-      dset.variables['msk'][j,0] = 0
+      dset.variables['mask'][j,0] = 0
 
   dset.close()
 
 
-Once you have the bdy_mask.nc file, edit the namelist so it knows to use the file::
+Then copy the bdy_mask.nc file to $TIDES ::
+
+  cp $DOMAIN/bdy_mask.nc $TIDE
+ 
+Edit the namelist so it knows to use the file::
    
   ln_mask_file = .true  
 
 Execute pynemo to build tides::
 
-  $WDIR/SCRIPTS> . ./make_tides.sh
+  cd $SCRIPTS> 
+  . ./make_tides.sh
 
-This generates files (and takes > 1 hr) ::
+This generates files ::
 
   SANH_bdytide_rotT*
   coordinates.bdy.nc
@@ -192,49 +210,19 @@ This generates files (and takes > 1 hr) ::
 Generate Surface forcing
 ========================
 
-Obtain prebuilt files from:
+For the ORCA configuration, I use the drowned DFS5 files that are read in by ::
 
-:http://gws-access.ceda.ac.uk/public/accord/SANH_workshop/
+   create_WA.sh 
 
-Otherwise make your own with the following template:
+which pops out::
 
-Go to livljobs6 :(
+   weights*
 
-Copy the appropriate .py and .sh files from `SANH/SCRIPTS/` to somewhere with space::
+In the ``create_WA.sh`` file, there are a series of commented out routines that cut out the domain from the global forcing data. This is a method of saving space but is not needed.
 
- cp SANH/SCRIPTS/Generate_NEMO_Forcing.py /scratch/jelt/SANH/.
- cp SANH/SCRIPTS/python_mask.py /scratch/jelt/SANH/.
- cp SANH/SCRIPTS/make_SBC_weights.sh /scratch/jelt/SANH/.
- cp SANH/SCRIPTS/make_SBC.sh /scratch/jelt/SANH/.
+In the namelist, update the parameter names in namsbc_blk and set ``ln_NCAR = .true``. 
 
-Run::
-
- cd /scratch/jelt/SANH/
- . ./make_SBC.sh
-
-This pops out files::
-
-  ERA5*
-
-
-This will create a "FORCING" directory which you must copy into your CONFIG directory. e.g.::
-
-  scp -r FORCING jelt@login.archer.ac.uk:/work/n01/n01/jelt/INDIAN_OCEAN_AUTO/SURFACE_FORCING/
-
-Go back to archer :)
-
-Run (e.g.)::
-
-  cd /work/n01/n01/jelt/INDIAN_OCEAN_AUTO/
-  . /scratch/jelt/SANH/make_SBC_weights.sh
-
-This will generate bilin and bicubic weights
-
-This pops out files::
-
-  weights*
-
-
+IMPORTANT: the ``sn_slp`` parameter is just a dummy variable, and is set the same as ``sn_tair``, as there was no MSL data. As such, there is an edit in the ``sbcblk.f90`` script in the MY_SRC directory to accommodate this. *This MY_SRC file is only needed for the DFS5 forcing data and so a recompile of NEMO is required*
 
 Generate Initial Conditions and Open Boundary Conditions
 ========================================================
@@ -251,7 +239,7 @@ Obtain prebuilt files from:
 
 Otherwise make your own with the following template through the separate page:
 
-:https://github.com/NOC-MSM/SANH/wiki/generate_CMEMS_initial_conditions
+:https://github.com/NOC-MSM/SANH/wiki/generate_ORCA_initial_conditions
 
 In summary this will generate initial condition files::
 
@@ -269,7 +257,7 @@ Obtain prebuilt files from:
 
 Otherwise make your own with the following template through the separate page:
 
-:https://github.com/NOC-MSM/SANH/wiki/generate_CMEMS_obc
+:https://github.com/NOC-MSM/SANH/wiki/generate_ORCA_obc
 
 In summary this will generate initial condition files (e.g for Jan 2016)::
 
@@ -311,7 +299,7 @@ Running NEMO
 ============
 
 To run NEMO, I have the following files in the EXPeriment run directory, which you can find in e.g.
-`/work/n01/n01/jenjar93/BoBEAS/EXP_2016`
+`/work/n01/n01/jenjar93/SANH/SANH_01/EXP_2016`
 (previously /work/n01/n01/ashbre/INDIAN_OCEAN_AUTO/RUN_DIRECTORY/INDIAN_OCEAN_AUTO`)::
 
   file_def_nemo.xml

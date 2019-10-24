@@ -54,27 +54,24 @@ The default script loads the ORCA0083 branch. For the tides, set ::
 Build PyNEMO namelist files
 ===========================
 
-Individual ORCA files need to be downloaded from the Jasmin public servers. This can be done using a .ncml script that downloads the individual files, similar to the example below ::
+Individual ORCA files need to be downloaded from the Jasmin public servers. This can be done using a .ncml script that downloads the individual files. An heavily formatted example is shown below::
 
-?xml version="1.0" encoding="UTF-8"?>
-<netcdf title="aggregation example" xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
- variable name="vozocrtx"  orgName="uo" />
-  variable name="vomecrty" orgName="vo" />
-  variable name="votemper" orgName="potemp" />
-  variable name="vosaline" orgName="salin" />
-  variable name="sossheig" orgName="ssh" />
+ ?xml version="1.0" encoding="UTF-8"?
+ netcdf title="aggregation example" xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2"
+ variable name="vozocrtx"  orgName="uo" 
+  variable name="vomecrty" orgName="vo" 
+  variable name="votemper" orgName="potemp" 
+  variable name="vosaline" orgName="salin" 
+  variable name="sossheig" orgName="ssh" 
   aggregation type="union" >
-    netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
-        aggregation type="joinExisting" dimName="time_counter" >
-          netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1959/ORCA0083-N06_19591231d05V.nc" />
-           netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1960/ORCA0083-N06_19600105d05V.nc" />
-           netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1960/ORCA0083-N06_19600110d05V.nc" />
-           netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1960/ORCA0083-N06_19600115d05V.nc" />
-           netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1960/ORCA0083-N06_19600120d05V.nc" />
-         /aggregation>
-      /netcdf>
-   /aggregation>
- /netcdf>
+    netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2"
+        aggregation type="joinExisting" dimName="time_counter" 
+          netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1959/ORCA0083-N06_19591231d05V.nc" 
+           netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1960/ORCA0083-N06_19600105d05V.nc" 
+           netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1960/ORCA0083-N06_19600110d05V.nc" 
+           netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1960/ORCA0083-N06_19600115d05V.nc" 
+           netcdf location="http://gws-access.ceda.ac.uk/public/nemo/runs/ORCA0083-N06/means/1960/ORCA0083-N06_19600120d05V.nc" 
+
 
 Data needs to be downloaded on a year by year basis, with a single .ncml file per year, and all the individual data filename need to be checked manually. Whilst the data stored on Jasmin is in approximately 5 day resolution, the filenames are not consistent between years. The year of interest also needs to be bordered by a few days on either side, i.e. for 1960, I'd need the last file from 1959 and the first file from 1961.
    

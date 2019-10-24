@@ -168,13 +168,9 @@ Run PyNEMO
 
 In the below wiki, I run PyNEMO on livlobs, but instructions for how to run it on Jasmin are avaliable on the <generate_CMEMS_obc_orig> page.  After generating the files, I follow the methods of JeffP and clip the velocities to keep things stable **NB at this time for 3D boundary conditions PyNEMO is build on the ORCA0083 branch. To generate tides PyNEMO is build using the Generalise-tide-input branch**.
 
+To run PyNEMO on livljobs:: 
 
-Running PyNEMO on livljobs
---------------------------
-
-  cd $OBC
-
-  module load anaconda/2.1.0  # Want python2
+  module load anaconda/2.1.0 
   source activate nrct_env
   export LD_LIBRARY_PATH=/usr/lib/jvm/jre-1.7.0-openjdk.x86_64/lib/amd64/server:$LD_LIBRARY_PATH
 

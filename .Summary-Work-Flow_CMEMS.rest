@@ -68,7 +68,7 @@ For the domain, copy over the namelist file into your DOMAIN directory ::
 
   cp $GFILE/BATH/namelist_cfg $DOMAIN
 
-Note that the namelist_cfg file always needs to corresponds to the dimensions of the coordinates file ::
+Note that the namelist_cfg file always needs to correspond to the dimensions of the coordinates file ::
 
    cp_cfg      =  "orca"   !  name of the configuration
    jp_cfg      =      12   !  resolution of the configuration
@@ -251,10 +251,6 @@ Go back to archer, load modules and generate the weights by ::
 
 
 This will generate bilin and bicubic weights
-
-This pops out files::
-
-  weights*
 
 In the namelist_cfg file, use the naming convention following NOC-MSM/cfg/ERA5_Forcing
 

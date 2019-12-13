@@ -18,7 +18,7 @@ Load modules::
 
     module load nco/gcc/4.4.2.ncwa
 
-Activate you python environment:: 
+Activate your python environment:: 
 
     module load anaconda/2.1.0
     source activate nrct_env

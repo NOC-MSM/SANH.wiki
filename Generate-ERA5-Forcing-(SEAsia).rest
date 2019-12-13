@@ -35,7 +35,7 @@ Depending on the size of the region and the data range of the data, this will ta
 2. Extract the Land-Sea Mask
 ============================
 
-For better representation of the land/sea boundaries, you might want to extract a land-sea mask from the ERA5 data. This can be done using one of the ERA5 extracted files already downloaded.
+For better representation of the land/sea boundaries, you might want to extract a land-sea mask from the ERA5 data. This can be done using one of the ERA5 files already extracted.
 
 First, use the ncks command to cut out the region you want (should be same as that stated in ``OFFICIAL_Generate_NEMO_Forcing_NEWERA.py``)::
 

@@ -3,7 +3,7 @@ Welcome to the SANH wiki!
 Setting up a Bay of Bengal and East Arabian Sea (SANH) NEMO (pre)v4 configuration
 ==============================================================================
 
-This page contains the original notes that Ash wrote to replicate his work. Some elements of this work have moved to their own pages in order to support python tooling:
+This page contains instructions for how to set up NEMO for the SANH model domain, based on the original scripts by Ash. Some elements of this work have moved to their own pages in order to support python tooling:
 
 * Recipe to build a initial condition from CMEMS data `<generate_CMEMS_initial_conditions>`
 * Recipe to build a open boundaries (T,S,u,v) from CMEMS data `<generate_CMEMS_obc>`

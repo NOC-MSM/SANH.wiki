@@ -1,0 +1,55 @@
+This page details how to generate ERA5 Forcing data for the SEAsia NEMO-ERSEM configuration
+===========================================================================================
+
+1. Extract ERA5 data 
+====================
+
+The ERA5 data for the SEAsia domain can be downloaded from the livljobs server, using modified scripts from Nico.
+
+On livljobs4, change directory to one with a lot of space, and copy over the main ERA5 download script from github::
+
+    https://github.com/NOC-MSM/DEV_nibrun/blob/master/FORCING_DATA/OFFICIAL_Generate_NEMO_Forcing_NEWERA.py
+
+In ``OFFICIAL_GENERATE_NEMO_Forcing_NEWERA.py``, change the date range of the data and also the lat and lon coordinates of the region you want to extract. *IMPORTANT:* Make sure the extracted region is larger than your model domain size. 
+
+You also need to update ``path_EXTRACT`` and ``path_FORCING``, but ``path_ERA5`` should remain the same (if running on a livljobs server).
+
+Load modules::
+
+    module load nco/gcc/4.4.2.ncwa
+
+Activate you python environment:: 
+
+    module load anaconda/2.1.0
+    source activate nrct_env
+    export LD_LIBRARY_PATH=/usr/lib/jvm/jre-1.7.0-openjdk.x86_64/lib/amd64/server:$LD_LIBRARY_PATH
+
+
+Run the script::
+
+    python OFFICIAL_Generate_NEMO_Forcing_NEWERA.py 
+
+
+Depending on the size of the region and the data range of the data, this will take a while. I've had some issues where the download has failed because of memory; but livljobs4 seems to be the most stable with this. 
+
+2. Extract the Land-Sea Mask
+============================
+
+For better representation of the land/sea boundaries, you might want to extract a land-sea mask from the ERA5 data. This can be done using one of the ERA5 extracted files already downloaded.
+
+First, use the ncks command to cut out the region you want (should be same as that stated in ``OFFICIAL_Generate_NEMO_Forcing_NEWERA.py``)::
+
+    cd FORCING
+    ncks -d latitude,38.,68. -d longitude,332.,19. /projectsa/NEMO/Forcing/ERA5/era5_atmos_landseamask.nc ./my_era5_LSM.nc
+
+Next, use the ``create_LSM.py`` script to create a draft mask file (``ERA5_LSM_draft.nc``)::
+
+    python create_LSM.py
+
+Finally, run the Matlab script ``draft_LSM_nc.m`` to create the ``ERA5_LSM.nc`` file. 
+
+*N/B:* The mask for SEAsia had an anomalous point in the middle of the land mass, which I've removed in the matlab script. This part of the script will need to be commented out, or edited, for different domains
+
+
+
+    

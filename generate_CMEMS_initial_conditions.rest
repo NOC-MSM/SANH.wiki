@@ -50,7 +50,7 @@ Define a rough cut box::
 
 For this configuration, we'll be using CMEMS data from January 2016.
 Get 1st Jan 2016 for initial conditions. In the following a file CMEMS_01012016_T.nc
-is generated with 3D T, S for the cut out (wish written it as YYMMDD, Doh).
+is generated with 3D T, S for the cut out.
 
 First (if necessary create a new python environment so that you can install motuclient)::
 

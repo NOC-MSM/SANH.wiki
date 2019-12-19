@@ -20,9 +20,9 @@ Load modules::
 
 Activate your python environment:: 
 
-    module load anaconda/2.1.0
+    module load anaconda
     source activate nrct_env
-    export LD_LIBRARY_PATH=/usr/lib/jvm/jre-1.7.0-openjdk.x86_64/lib/amd64/server:$LD_LIBRARY_PATH
+    
 
 
 Run the script::

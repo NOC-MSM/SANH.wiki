@@ -35,6 +35,8 @@ Run the script::
 
 Depending on the size of the region and the data range of the data, this will take a while. I've had some issues where the download has failed because of memory; but livljobs4 seems to be the most stable with this. 
 
+UPDATE: as from 9th Jan 2020, Python 2 modules will no longer be available on any livljobs servers other than livljobs7.
+
 2. Extract the Land-Sea Mask
 ============================
 

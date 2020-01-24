@@ -14,18 +14,17 @@ In ``OFFICIAL_GENERATE_NEMO_Forcing_NEWERA.py``, change the date range of the da
 
 You also need to update ``path_EXTRACT`` and ``path_FORCING``, but ``path_ERA5`` should remain the same (if running on a livljobs server).
 
-Activate your python environment:: 
+Activate the python environment that has the numpy libraries installed (in my case this was nrct_env):: 
 
     module load anaconda
     source activate nrct_env
-
-NOTE: I activated the ``nrct_env`` as this has the numpy libraries installed. 
+ 
 
 Load modules::
 
-    module load nco/gcc/4.4.2.ncwa 
+    module load nco/gcc/4.4.2 
 
-NOTE: I had some issues with modules and the ncks command. I got around this by using ``module load nco/gcc/4.4.3`` instead (this is subsequently switched in the main python script). 
+NOTE: This is an updated module and is subsequently switched back to nco/gcc/4.4.2.ncwa in the main code 
     
 
 Run the script::

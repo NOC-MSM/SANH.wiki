@@ -1,0 +1,75 @@
+Describes the main setup for running NEMO
+-----------------------------------------
+
+This page briefly describes the steps involved to download and compile XIOS and NEMO onto your local machine.
+
+All of the steps described below have been compiled in a single script labelled ``main_setup.sh`` ::
+
+    echo "Making Paths"
+    . ./make_paths.sh                                 > main_output.txt 2>&1
+
+    echo "Making Directories"
+    . ./make_directories.sh                          >> main_output.txt 2>&1
+
+    echo "Loading modules (Intel)"
+    . ./load_modules_1.sh                            >> main_output.txt 2>&1
+
+    echo "Installing XIOS_2.0 - this will take 5-10 mins"
+    . ./make_xios.sh                                 >> main_output.txt 2>&1
+
+    echo "Installing NEMO - this will take a good 10/15 mins!"
+    echo "WARNING - this automatically chooses OPA_SRC only"
+    echo "If you want to choose anything else e.g. LIM_SRC, remove the echo in make_nemo.sh"
+    . ./make_nemo.sh                                 >> main_output.txt 2>&1
+ 
+    echo "DONE"
+
+
+*IMPORTANT:* These scripts have been configured for ARCHER, and will need to be modified for your computer cluster. 
+
+After changing the modules and architecture files (if necessary), run the script::
+
+``. ./main_setup.sh``
+
+The whole process will take approx. 20 mins. 
+
+The different steps will now be briefly described below. 
+
+
+1. Making paths (make_path.sh)
+-----------------------------
+This script simply sets up the paths for the different shortcuts used for the rest of the scripts.
+
+*USERS WILL NEED TO CHANGE THE $WORK DIRECTORY* 
+
+
+2. Making directories (make_directories.sh)
+-------------------------------------------
+Similar to ``make_paths.sh``, the ``make_directories.sh`` script simply creates the directories needed for the rest of the compilation
+
+
+3. Loading modules (load_modules1.sh)
+-------------------------------------
+Loads required modules
+
+*ATTENTION: These modules are for the ARCHER computer cluster. Modules will vary depending on computer system so change as necessary*
+
+
+4. Compiling XIOS (make_xios.sh)
+--------------------------------
+This script downloads and compiles the XIOS libraries (v2.5) and creates the xios_server.exe needed to run NEMO.
+
+*ATTENTION: The architecture file in /EXTRA_TOOLS/ARCH will need to be changed depending on your computer cluster*
+
+
+5. Compiling NEMO (make_nemo.sh)
+--------------------------------
+This script downloads and compiles NEMO (pre v4)
+
+
+
+
+
+
+
+

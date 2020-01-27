@@ -1,5 +1,5 @@
-This page details how to generate ERA5 Forcing data for the SEAsia NEMO-ERSEM configuration
-===========================================================================================
+This page details how to generate ERA5 Forcing data for the SEAsia_ERSEM_R12 and SANH_HINDCAST configurations
+=============================================================================================================
 
 1. Extract ERA5 data 
 ====================

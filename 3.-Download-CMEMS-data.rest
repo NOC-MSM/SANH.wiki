@@ -41,7 +41,7 @@ An example of how to download an individual day (e.g. 1st Jan 1993) is::
 
 USERNAME and PASSWORD are your individual credentials that you use to log in to your Copernicus account. 
 
-To download daily data for an entire year, use the scripts ``download_CMEMS.sh`` and ``download_CMEMS_UV.sh`` which are modified versions of annkat's SEAsia scripts for downloading CMEMS data. Edit the script for the year you want to download, and the scripts will automatically download each day in that in that year (*NOTE that it doesn't include the 29th Feb for leap years so this has to be downloaded separately*).
+To download daily data for an entire year, use the scripts ``download_CMEMS.sh`` and ``download_CMEMS_UV.sh`` which are modified versions of annkat's SEAsia scripts for downloading CMEMS data. Edit the script for the year you want to download, and the scripts will automatically download each day in that year (*NOTE that it doesn't include the 29th Feb for leap years so this has to be downloaded separately*).
 
 At the bottom of each script there are two more daily data requests for the last and first day of the previous and subsequent years (e.g. for 1993, there will be extra requests for 31st Dec 1992 and 1st Jan 1994). Manually edit the dates for the ones you want to download. 
 

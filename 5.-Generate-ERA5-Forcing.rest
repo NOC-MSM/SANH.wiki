@@ -4,7 +4,7 @@ This page details how to generate ERA5 Forcing data for the SEAsia_ERSEM_R12 and
 1. Extract ERA5 data 
 ====================
 
-The ERA5 data for the SEAsia domain can be downloaded from the livljobs server, using modified scripts from Nico.
+The ERA5 data for the SEAsia domain can be downloaded from the livljobs server, using modified scripts from nibrun.
 
 On livljobs4, change directory to one with a lot of space, and copy over the main ERA5 download script from github::
 

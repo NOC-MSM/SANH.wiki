@@ -39,7 +39,7 @@ To run NEMO on ARCHER, we use two different run scripts:
    * The short queue (``run_script_short.pbs``) for 20-min test runs 
    * The standard queue (``run_script.pbs``) for longer runs up to 12 hours
 
-Both scripts needs to be edited for your username, email and project code. Whichever script you use also needs to be reflected in the processors defined in the namelist_cfg file::  
+Both scripts needs to be edited for your username, email and project code. Whichever script you use also needs to be reflected in the processors defined in the ``namelist_cfg`` file::  
 
     jpni        =  30    ! standardqueue:30 ! shortqueue:11      !  jpni   number of processors following i (set automatically if < 1)
     jpnj        = 16     ! standardqueue:16 ! shortqueue: 8      !  jpnj   number of processors following j (set automatically if < 1)
@@ -53,7 +53,7 @@ Once ready,submit the job, e.g.::
 -----------------------------------
 After NEMO has run for 1 year, a series of restart files will have been created and saved in the ``restarts`` directory. You can then use these restarts to initialise NEMO for following years.
 
-To run NEMO from a restart, the namelist_cfg should look like::
+To run NEMO from a restart, the ``namelist_cfg`` should look like::
 
    ln_rstart   = .true.   !  start from rest (F) or from a restart file (T)
       nn_euler    =    1            !  = 0 : start with forward time step if ln_rstart=T
@@ -68,7 +68,7 @@ To run NEMO from a restart, the namelist_cfg should look like::
 
 Note that the ``cn_ocerst_in`` file will change depending on what was the last time step. 
 
-As we are now initialising from a restart file, we won't need the ICS files anymore. In the namelist_cfg, set::
+As we are now initialising from a restart file, we won't need the ICS files anymore. In the ``namelist_cfg``, set::
 
    ln_tsd_init   = .false.   !  Initialisation of ocean T & S with T &S input data (T) or not (F)
    ln_tsd_interp = .true.    !  Interpolation of T & S in the vertical input data (T) or not (F)
@@ -96,7 +96,7 @@ Edit for your project code and then submit the script::
 
     qsub rebuild.pbs
 
-This will create a single ``SANH_00087600_restart.nc`` in your ``restarts`` directory. Simply define this restart file in the namelist_cfg, being sure to add the ``.nc``, and it can then be used for any number of processors. 
+This will create a single ``SANH_00087600_restart.nc`` in your ``restarts`` directory. Simply define this restart file in the ``namelist_cfg``, being sure to add the ``.nc``, and it can then be used for any number of processors. 
 
 
 

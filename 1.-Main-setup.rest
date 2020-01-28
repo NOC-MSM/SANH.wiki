@@ -29,7 +29,7 @@ All of the steps described below have been compiled in a single script labelled 
 
 After changing the modules and architecture files (if necessary), run the script::
 
-``. ./main_setup.sh``
+. ./main_setup.sh
 
 The whole process will take approx. 20 mins. 
 
@@ -64,7 +64,7 @@ This script downloads and compiles the XIOS libraries (v2.5) and creates the xio
 
 5. Compiling NEMO (make_nemo.sh)
 --------------------------------
-This script downloads and compiles NEMO (pre v4)
+This script downloads and compiles NEMO (pre v4). The nemo.exe (opa) is created during this step.
 
 
 

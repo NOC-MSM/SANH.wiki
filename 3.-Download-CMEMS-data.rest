@@ -1,7 +1,7 @@
 Downloading daily Copernicus (CMEMS) data
 -----------------------------------------
 
-This page details how to download daily CMEMS data for each year. As the bulk of the CMEMS data is used for PyNEMO (see *here*), we download them using one of the local livljobs servers
+This page details how to download daily CMEMS data for each year. As the bulk of the CMEMS data is used for PyNEMO, we download them using one of the local livljobs servers
 
 
 1. Create  the motu environment 

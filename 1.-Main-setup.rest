@@ -22,6 +22,8 @@ All of the steps described below have been compiled in a single script labelled 
     echo "If you want to choose anything else e.g. LIM_SRC, remove the echo in make_nemo.sh"
     . ./make_nemo.sh                                 >> main_output.txt 2>&1
  
+    . ./transfer_data.sh
+    echo "Transferring larger data files"
     echo "DONE"
 
 
@@ -67,7 +69,15 @@ This script downloads and compiles the XIOS libraries (v2.5) and creates the xio
 This script downloads and compiles NEMO (pre v4). The nemo.exe (opa) is created during this step.
 
 
+6. Transfer data (transfer_data.sh)
+-----------------------------------
+Some of the larger data files (such as the ORCA coordinates) are stored on the Jasmin server, and be found here (ADD LINK). This directory (named JASMIN_TRANSFER) can be downloaded into $WORK. 
 
+Run the script:: 
+
+   . ./transfer_data.sh
+
+This transfers all those larger data files into their appropriate directories.
 
 
 

@@ -27,7 +27,7 @@ All of the steps described below have been compiled in a single script labelled 
     echo "DONE"
 
 
-*IMPORTANT:* These scripts have been configured for ARCHER, and will need to be modified for your computer cluster. 
+*IMPORTANT:* These scripts have been configured for ARCHER, and will need to be modified if working on a different computer cluster. 
 
 After changing the modules and architecture files (if necessary), run the script::
 
@@ -71,7 +71,7 @@ This script downloads and compiles NEMO (pre v4). The nemo.exe (opa) is created 
 
 6. Transfer data (transfer_data.sh)
 -----------------------------------
-Some of the larger data files (such as the ORCA coordinates) are stored on the Jasmin server, and be found here (ADD LINK). This directory (named JASMIN_TRANSFER) can be downloaded into $WORK. 
+Some of the larger data files (such as the ORCA coordinates) are stored on the Jasmin server in ``/gws/nopw/j04/accord/SANH``. This directory (named ``JASMIN_TRANSFER``) can be downloaded into $WORK. 
 
 Run the script:: 
 

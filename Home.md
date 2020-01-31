@@ -3,6 +3,6 @@ Welcome to the SANH wiki!
 
 This wiki describes the methods used to configure the SANH model.
 
-The current working wiki pages are for the hindcast run of the SANH model domain, which includes ORCA bathymetry, ERA5 forcing data and Copernicus (CMEMS) reanalysis data. 
+The current working wiki pages are for the hindcast run of the SANH model domain at 1/12th degree resolution and includes ORCA bathymetry, ERA5 forcing data and Copernicus (CMEMS) reanalysis data. 
 
 The pages labelled with the preffix "OLD_" are outdated versions, originally based on BoBEAS. The code and methods have been developed since then, but for legacy they are still included in this wiki. 

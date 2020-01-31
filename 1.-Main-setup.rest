@@ -59,7 +59,7 @@ Loads required modules
 
 4. Compiling XIOS (make_xios.sh)
 --------------------------------
-This script downloads and compiles the XIOS libraries (v2.5) and creates the xios_server.exe needed to run NEMO.
+This script downloads and compiles the XIOS libraries (v2.0) and creates the xios_server.exe needed to run NEMO.
 
 *ATTENTION: The architecture file in /EXTRA_TOOLS/ARCH will need to be changed depending on your computer cluster*
 

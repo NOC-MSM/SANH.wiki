@@ -5,6 +5,11 @@ This page details the steps to generate river forcing (discharge + nutrients) fr
 
 *IMPORTANT:* There are aspects of this wiki page that are still quite slow and/or clunky. I am working on making this more automated for future model configurations. 
 
+All the script for this wiki page can be found in the directory::
+
+    $GFILE/STARTFILES/RIVERS/
+
+
 1. Download GlobalNEWS2
 =======================
 

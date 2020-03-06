@@ -72,11 +72,9 @@ Then see how many files have been downloaded using the command::
 
     ls -l . | egrep -c '^-'
  
-There should be 367 files in the directory (388 if its a leap year). If any files are missing, we will need to download them individually. 
+There should be 367 files in the directory (368 if its a leap year). If any files are missing, we will need to download them individually. 
 
-View the ``Download1.txt`` file. Search for any errors by entering the command ``/ERROR`` and then make a note of what day the error was on (you may need to scroll up or down to see which month it was in, as the month numbers are only written at the beginning of each month). Do this for all reported errors and manually download the missing files into the appropriate directory. 
-
-Do the same with the daily U and V velocities, stored in ``UV_components/`` and with the output saved in ``Download2.txt``.
+The ``Download1.txt`` (CMEMS temp, sal) and ``Download2.txt`` (U,V) contain the log of all data being downloaded. Search the files and search for any dates that have an ``ERROR``. Do this for all years and manually download the missing files into the appropriate directory. 
 
 *NOTE: I've usually found that missing files bunch up, so you're likely to get subsequent omissions*
 
